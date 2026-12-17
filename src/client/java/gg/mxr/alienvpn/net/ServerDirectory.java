@@ -42,18 +42,14 @@ public final class ServerDirectory {
 
     public static CompletableFuture<List<Server>> fetchAll() {
         List<CompletableFuture<List<Server>>> requests = DIRECTORY_URLS.stream()
-                .map(ServerDirectory::fetchOne)
+                .map(url -> fetchOne(url).exceptionally(error -> List.of()))
                 .toList();
 
         return CompletableFuture.allOf(requests.toArray(CompletableFuture[]::new))
                 .thenApply(ignored -> {
                     List<Server> combined = new ArrayList<>();
                     for (CompletableFuture<List<Server>> request : requests) {
-                        try {
-                            combined.addAll(request.join());
-                        } catch (RuntimeException ignoredFailure) {
-                            // One directory being unavailable must not hide the other.
-                        }
+                        combined.addAll(request.join());
                     }
                     return List.copyOf(combined);
                 });
