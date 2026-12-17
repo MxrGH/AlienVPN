@@ -4,7 +4,6 @@ import gg.mxr.alienvpn.AlienVpnConfig;
 import gg.mxr.alienvpn.net.ServerDirectory;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 
@@ -27,33 +26,34 @@ public final class AlienVpnScreen extends Screen {
         int buttonWidth = Math.min(260, this.width - 40);
         int left = center - buttonWidth / 2;
 
-        addRenderableWidget(Button.builder(Component.literal("Refresh servers"), button -> refresh())
-                .bounds(left, this.height / 2 + 24, buttonWidth, 20).build());
-
-        addRenderableWidget(Button.builder(Component.literal("Choose random Germany server"), button -> chooseRandom())
-                .bounds(left, this.height / 2 + 50, buttonWidth, 20).build());
-
-        addRenderableWidget(Button.builder(Component.literal("Connect"), button -> connect())
-                .bounds(left, this.height / 2 + 76, buttonWidth, 20).build());
-
-        addRenderableWidget(Button.builder(Component.literal("Done"), button -> onClose())
-                .bounds(left, this.height / 2 + 108, buttonWidth, 20).build());
+        addRenderableWidget(new RoundedButton(left, this.height / 2 + 24, buttonWidth, 22,
+                Component.literal("Refresh servers"), button -> refresh()));
+        addRenderableWidget(new RoundedButton(left, this.height / 2 + 51, buttonWidth, 22,
+                Component.literal("Choose random Germany server"), button -> chooseRandom()));
+        addRenderableWidget(new RoundedButton(left, this.height / 2 + 78, buttonWidth, 22,
+                Component.literal("Connect"), button -> connect()));
+        addRenderableWidget(new RoundedButton(left, this.height / 2 + 111, buttonWidth, 22,
+                Component.literal("Done"), button -> onClose()));
 
         int settingWidth = 108;
         int settingGap = 8;
         int settingsLeft = center - (settingWidth * 3 + settingGap * 2) / 2;
-        addRenderableWidget(Button.builder(Component.literal("Accent: " + (AlienVpnConfig.accentIndex() + 1)), button -> {
+        addRenderableWidget(new RoundedButton(settingsLeft, this.height / 2 + 140, settingWidth, 22,
+                Component.literal("Accent: " + (AlienVpnConfig.accentIndex() + 1)), button -> {
             AlienVpnConfig.cycleAccent();
             button.setMessage(Component.literal("Accent: " + (AlienVpnConfig.accentIndex() + 1)));
-        }).bounds(settingsLeft, this.height / 2 + 134, settingWidth, 20).build());
-        addRenderableWidget(Button.builder(Component.literal(AlienVpnConfig.isLightMode() ? "Theme: Light" : "Theme: Dark"), button -> {
+        }));
+        addRenderableWidget(new RoundedButton(settingsLeft + settingWidth + settingGap, this.height / 2 + 140,
+                settingWidth, 22,
+                Component.literal(AlienVpnConfig.isLightMode() ? "Theme: Light" : "Theme: Dark"), button -> {
             AlienVpnConfig.toggleLightMode();
             button.setMessage(Component.literal(AlienVpnConfig.isLightMode() ? "Theme: Light" : "Theme: Dark"));
-        }).bounds(settingsLeft + settingWidth + settingGap, this.height / 2 + 134, settingWidth, 20).build());
-        addRenderableWidget(Button.builder(Component.literal("Radius: " + AlienVpnConfig.cornerRadius()), button -> {
+        }));
+        addRenderableWidget(new RoundedButton(settingsLeft + (settingWidth + settingGap) * 2, this.height / 2 + 140,
+                settingWidth, 22, Component.literal("Radius: " + AlienVpnConfig.cornerRadius()), button -> {
             AlienVpnConfig.cycleCornerRadius();
             button.setMessage(Component.literal("Radius: " + AlienVpnConfig.cornerRadius()));
-        }).bounds(settingsLeft + (settingWidth + settingGap) * 2, this.height / 2 + 134, settingWidth, 20).build());
+        }));
 
         refresh();
     }
@@ -99,21 +99,26 @@ public final class AlienVpnScreen extends Screen {
     @Override
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
         int center = this.width / 2;
-
         int panelTop = this.height / 2 - 112;
-        int panelBottom = this.height / 2 + 164;
+        int panelBottom = this.height / 2 + 170;
         int radius = AlienVpnConfig.cornerRadius();
+
         drawRoundedRect(graphics, center - 176, panelTop - 2, center + 176, panelBottom + 2,
                 radius + 2, 0x5535C9FF);
         drawRoundedRect(graphics, center - 174, panelTop, center + 174, panelBottom,
                 radius, AlienVpnConfig.isLightMode() ? 0xDDEAF6FF : 0xD9152347);
         drawRoundedRect(graphics, center - 56, panelTop + 12, center + 56, panelTop + 15,
                 2, AlienVpnConfig.accentColor());
+
         super.extractRenderState(graphics, mouseX, mouseY, delta);
-        graphics.centeredText(this.font, "ALIENVPN", center, this.height / 2 - 92, AlienVpnConfig.isLightMode() ? 0xFF17243A : 0xFFFFFFFF);
-        graphics.centeredText(this.font, "GERMANY • RANDOM SERVER", center, this.height / 2 - 68, AlienVpnConfig.accentColor());
-        graphics.centeredText(this.font, selected, center, this.height / 2 - 34, AlienVpnConfig.isLightMode() ? 0xFF17243A : 0xFFFFFFFF);
-        graphics.centeredText(this.font, status, center, this.height / 2 - 12, AlienVpnConfig.isLightMode() ? 0xFF34445C : 0xFFD8E8FF);
+        graphics.centeredText(this.font, "ALIENVPN", center, this.height / 2 - 92,
+                AlienVpnConfig.isLightMode() ? 0xFF17243A : 0xFFFFFFFF);
+        graphics.centeredText(this.font, "GERMANY • RANDOM SERVER", center, this.height / 2 - 68,
+                AlienVpnConfig.accentColor());
+        graphics.centeredText(this.font, selected, center, this.height / 2 - 34,
+                AlienVpnConfig.isLightMode() ? 0xFF17243A : 0xFFFFFFFF);
+        graphics.centeredText(this.font, status, center, this.height / 2 - 12,
+                AlienVpnConfig.isLightMode() ? 0xFF34445C : 0xFFD8E8FF);
         if (loading) {
             graphics.centeredText(this.font, "Please wait...", center, this.height / 2 + 4, 0xFF8ADFFF);
         }
