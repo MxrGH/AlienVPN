@@ -62,6 +62,10 @@ public final class AlienVpnConfig {
         return Math.max(4, Math.min(24, parseInt("corner_radius", 12)));
     }
 
+    public static synchronized int buttonRadius() {
+        return Math.max(8, Math.min(24, cornerRadius() + 4));
+    }
+
     public static synchronized void cycleCornerRadius() {
         int next = cornerRadius() >= 20 ? 8 : cornerRadius() + 4;
         VALUES.setProperty("corner_radius", Integer.toString(next));
