@@ -20,8 +20,4 @@ jobs:
           gradle-version: '9.8.0'
       - name: Build mod
         run: gradle build --no-daemon --no-configuration-cache
-      - name: Upload mod JAR
-        uses: actions/upload-artifact@v4
-        with:
-          name: alienvpn-fabric-26.3
-          path: build/libs/*.jar
+      
