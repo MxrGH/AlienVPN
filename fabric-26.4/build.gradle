@@ -30,6 +30,9 @@ loom {
 
 sourceSets.main.resources.srcDir("../src/main/resources")
 sourceSets.client.java.srcDir("../src/client/java")
+sourceSets.client.java.exclude("**/AlienVpnScreen.java")
+sourceSets.client.java.exclude("**/RoundedButton.java")
+sourceSets.client.java.srcDir("src/client/java")
 
 processResources {
     inputs.property "version", project.version
