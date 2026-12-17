@@ -31,7 +31,7 @@ public final class RoundedButton extends Button.Plain {
                 this.getY() + this.height, radius, fill);
 
         int edge = enabled ? (hovered ? 0xFFB5F0FF : accent) : 0x665C6878;
-        outline(graphics, this.getX(), this.getY(), this.width, this.height, radius, edge);
+        outline(graphics, this.getX(), this.getY(), this.width, this.height, radius, edge, fill);
 
         int textColor = enabled
                 ? (AlienVpnConfig.isLightMode() ? 0xFF182A43 : 0xFFF3F8FF)
@@ -51,9 +51,9 @@ public final class RoundedButton extends Button.Plain {
     }
 
     private static void outline(GuiGraphicsExtractor g, int left, int top, int width, int height,
-                                int radius, int color) {
+                                int radius, int color, int innerColor) {
         rounded(g, left, top, left + width, top + height, radius, color);
         rounded(g, left + 1, top + 1, left + width - 1, top + height - 1,
-                Math.max(0, radius - 1), 0x00000000);
+                Math.max(0, radius - 1), innerColor);
     }
 }
