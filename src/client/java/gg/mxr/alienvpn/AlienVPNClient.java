@@ -20,7 +20,7 @@ public final class AlienVPNClient implements ClientModInitializer {
         );
         openMenuKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
                 "key.alienvpn.open",
-                InputConstants.Type.KEYBOARD,
+                InputConstants.Type.KEYSYM,
                 InputConstants.KEY_RSHIFT,
                 category
         ));
