@@ -1,8 +1,8 @@
 # AlienVPN
 
-A lightweight Minecraft Java VPN client with a customizable EasyGUI direction.
+A Minecraft Java VPN client with a customizable EasyGUI interface. This repository is under active development.
 
-## Current development target
+## Current implemented target
 
 - Minecraft Java 26.3
 - Fabric Loader 0.20.1
@@ -10,42 +10,55 @@ A lightweight Minecraft Java VPN client with a customizable EasyGUI direction.
 - Java 25
 - Open the in-game screen with **Right Shift**
 
-## What is implemented
+## Implemented so far
 
-- Fabric client mod entrypoint and Right Shift keybind.
-- AlienVPN screen foundation.
-- Fetches the live server directory from both Germany Supabase projects:
+- Fabric client entrypoint and Right Shift keybind.
+- Initial in-game screen and server-directory refresh.
+- Reads both Germany server directories:
   - Germany #1: `vakjhlbxpwecuogunxmq`
   - Germany #2: `vwkyyvuixdjrzzxxzdvj`
-- Combines available online servers and can select one randomly.
-- A GitHub Actions workflow builds the Fabric 26.3 JAR and uploads it as an artifact.
+- Validates directory records as German WireGuard endpoints before displaying/selecting them.
+- Combines results, removes duplicate endpoints, and can choose randomly from the available entries.
+- CI compiles the current development target. CI does not publish downloadable JAR artifacts.
 
-## Important: VPN tunnel status
+## VPN connectivity: not implemented yet
 
-The Supabase projects are **server directories**, not VPN machines. The directories only expose real endpoint metadata for servers that are registered as online.
+The Supabase projects are **server directories/control planes, not VPN machines**. They currently contain no registered online WireGuard endpoints. Therefore the client cannot establish a VPN connection yet.
 
-The in-game client currently fetches and selects directory entries. It does **not** yet establish a WireGuard tunnel. A working tunnel still requires:
+A real release requires all of the following:
 1. A real Germany host running WireGuard.
-2. A server-side peer provisioning mechanism so each client gets its own key pair and peer configuration.
-3. A Windows tunnel service/helper and explicit user approval before changing network routing.
+2. Secure peer provisioning that creates a unique client key pair and config for each user.
+3. A Windows tunnel helper/service, including safe start/stop and explicit approval before changing routes.
+4. End-to-end testing that verifies the tunnel is actually established before the UI reports Connected.
 
-Never put a WireGuard private key, Supabase service-role key, or other secret in this repository or in a public client build. Client private keys must stay on the user's device; server credentials must stay on the server.
+Private keys and service-role credentials must never be committed to this repository or exposed in the client. Client private keys stay on the user's device.
 
-An empty directory means no server is currently available. The client must not invent endpoint addresses or report a fake connected state.
+**The Connect action must not claim success until the operating-system tunnel is genuinely up.** An empty directory means no server is available; the client must never invent endpoint details or fake a connected state.
 
-## Build
+## Requested compatibility targets
+
+The planned compatibility matrix is:
+- Minecraft 26.1.2: Fabric, Forge, NeoForge
+- Minecraft 26.2: Fabric, Forge, NeoForge
+- Minecraft 26.3: Fabric, Forge, NeoForge
+- Minecraft 26.4: Fabric
+
+Only the Fabric 26.3 development target is currently present. Other versions/loaders are not implemented or verified yet.
+
+## Planned work
+
+- Finish the EasyGUI layout and editable/persisted themes.
+- Implement the Germany WireGuard host and secure peer-provisioning flow.
+- Implement and test the Windows tunnel helper and truthful connection lifecycle.
+- Port and compile every requested Minecraft version/loader target.
+- Run end-to-end tests before publishing any release.
+
+## Build (development/testing only)
 
 Use JDK 25 and Gradle 9.8.0:
 
 ```powershell
-gradle build --no-daemon
+gradle build --no-daemon --no-configuration-cache
 ```
 
-The JAR is created under `build/libs/`. The GitHub Actions workflow also builds it on pushes to `main`.
-
-## Planned work
-
-- Finish and test the 26.3 screen against the current Fabric API.
-- Add editable EasyGUI themes and persisted settings.
-- Implement safe WireGuard client provisioning and tunnel lifecycle.
-- Port the shared client to the other requested Minecraft versions/loaders after the first target is verified.
+This is a developer build, not a finished VPN release. **No JAR is being published while the VPN and requested compatibility targets remain unfinished.**
