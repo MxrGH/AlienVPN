@@ -25,8 +25,8 @@ public final class AlienVPNClient implements ClientModInitializer {
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (openMenuKey.consumeClick()) {
-                if (client.screen == null) {
-                    client.setScreen(new AlienVpnScreen());
+                if (client.gui.screen() == null) {
+                    client.gui.setScreen(new AlienVpnScreen());
                 }
             }
         });
