@@ -1,6 +1,7 @@
 package gg.mxr.alienvpn;
 
 import com.mojang.blaze3d.platform.InputConstants;
+import gg.mxr.alienvpn.AlienVpnConfig;
 import gg.mxr.alienvpn.ui.AlienVpnScreen;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
@@ -13,6 +14,7 @@ public final class AlienVPNClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
+        AlienVpnConfig.load();
         KeyMapping.Category category = KeyMapping.Category.register(
                 Identifier.fromNamespaceAndPath("alienvpn", "main")
         );
