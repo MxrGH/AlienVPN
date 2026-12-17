@@ -6,3 +6,5 @@ pluginManagement {
     }
 }
 rootProject.name = "AlienVPN"
+
+include("fabric-26.1.2", "fabric-26.2", "fabric-26.4")
