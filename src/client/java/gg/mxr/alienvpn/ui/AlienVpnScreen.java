@@ -98,7 +98,6 @@ public final class AlienVpnScreen extends Screen {
 
     @Override
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
-        super.extractRenderState(graphics, mouseX, mouseY, delta);
         int center = this.width / 2;
 
         int panelTop = this.height / 2 - 112;
@@ -110,6 +109,7 @@ public final class AlienVpnScreen extends Screen {
                 radius, AlienVpnConfig.isLightMode() ? 0xDDEAF6FF : 0xD9152347);
         drawRoundedRect(graphics, center - 56, panelTop + 12, center + 56, panelTop + 15,
                 2, AlienVpnConfig.accentColor());
+        super.extractRenderState(graphics, mouseX, mouseY, delta);
         graphics.centeredText(this.font, "ALIENVPN", center, this.height / 2 - 92, AlienVpnConfig.isLightMode() ? 0xFF17243A : 0xFFFFFFFF);
         graphics.centeredText(this.font, "GERMANY • RANDOM SERVER", center, this.height / 2 - 68, AlienVpnConfig.accentColor());
         graphics.centeredText(this.font, selected, center, this.height / 2 - 34, AlienVpnConfig.isLightMode() ? 0xFF17243A : 0xFFFFFFFF);
