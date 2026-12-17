@@ -42,15 +42,15 @@ public final class AlienVpnScreen extends Screen {
         int settingWidth = 108;
         int settingGap = 8;
         int settingsLeft = center - (settingWidth * 3 + settingGap * 2) / 2;
-        addRenderableWidget(Button.builder(Component.literal("Accent"), button -> {
+        addRenderableWidget(Button.builder(Component.literal("Accent: " + (AlienVpnConfig.accentIndex() + 1)), button -> {
             AlienVpnConfig.cycleAccent();
             button.setMessage(Component.literal("Accent: " + (AlienVpnConfig.accentIndex() + 1)));
         }).bounds(settingsLeft, this.height / 2 + 134, settingWidth, 20).build());
-        addRenderableWidget(Button.builder(Component.literal("Theme"), button -> {
+        addRenderableWidget(Button.builder(Component.literal(AlienVpnConfig.isLightMode() ? "Theme: Light" : "Theme: Dark"), button -> {
             AlienVpnConfig.toggleLightMode();
             button.setMessage(Component.literal(AlienVpnConfig.isLightMode() ? "Theme: Light" : "Theme: Dark"));
         }).bounds(settingsLeft + settingWidth + settingGap, this.height / 2 + 134, settingWidth, 20).build());
-        addRenderableWidget(Button.builder(Component.literal("Corners"), button -> {
+        addRenderableWidget(Button.builder(Component.literal("Radius: " + AlienVpnConfig.cornerRadius()), button -> {
             AlienVpnConfig.cycleCornerRadius();
             button.setMessage(Component.literal("Radius: " + AlienVpnConfig.cornerRadius()));
         }).bounds(settingsLeft + (settingWidth + settingGap) * 2, this.height / 2 + 134, settingWidth, 20).build());
