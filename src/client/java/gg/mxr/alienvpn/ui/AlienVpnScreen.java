@@ -1,5 +1,6 @@
 package gg.mxr.alienvpn.ui;
 
+import gg.mxr.alienvpn.AlienVpnConfig;
 import gg.mxr.alienvpn.net.ServerDirectory;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -37,6 +38,22 @@ public final class AlienVpnScreen extends Screen {
 
         addRenderableWidget(Button.builder(Component.literal("Done"), button -> onClose())
                 .bounds(left, this.height / 2 + 108, buttonWidth, 20).build());
+
+        int settingWidth = 108;
+        int settingGap = 8;
+        int settingsLeft = center - (settingWidth * 3 + settingGap * 2) / 2;
+        addRenderableWidget(Button.builder(Component.literal("Accent"), button -> {
+            AlienVpnConfig.cycleAccent();
+            button.setMessage(Component.literal("Accent: " + (AlienVpnConfig.accentIndex() + 1)));
+        }).bounds(settingsLeft, this.height / 2 + 134, settingWidth, 20).build());
+        addRenderableWidget(Button.builder(Component.literal("Theme"), button -> {
+            AlienVpnConfig.toggleLightMode();
+            button.setMessage(Component.literal(AlienVpnConfig.isLightMode() ? "Theme: Light" : "Theme: Dark"));
+        }).bounds(settingsLeft + settingWidth + settingGap, this.height / 2 + 134, settingWidth, 20).build());
+        addRenderableWidget(Button.builder(Component.literal("Corners"), button -> {
+            AlienVpnConfig.cycleCornerRadius();
+            button.setMessage(Component.literal("Radius: " + AlienVpnConfig.cornerRadius()));
+        }).bounds(settingsLeft + (settingWidth + settingGap) * 2, this.height / 2 + 134, settingWidth, 20).build());
 
         refresh();
     }
@@ -84,12 +101,12 @@ public final class AlienVpnScreen extends Screen {
         super.extractRenderState(graphics, mouseX, mouseY, delta);
         int center = this.width / 2;
 
-        graphics.fill(center - 174, this.height / 2 - 112, center + 174, this.height / 2 + 142, 0xD9152347);
-        graphics.fill(center - 174, this.height / 2 - 112, center + 174, this.height / 2 - 109, 0xFF35C9FF);
-        graphics.centeredText(this.font, "ALIENVPN", center, this.height / 2 - 92, 0xFFFFFFFF);
-        graphics.centeredText(this.font, "GERMANY • RANDOM SERVER", center, this.height / 2 - 68, 0xFF8ADFFF);
-        graphics.centeredText(this.font, selected, center, this.height / 2 - 34, 0xFFFFFFFF);
-        graphics.centeredText(this.font, status, center, this.height / 2 - 12, 0xFFD8E8FF);
+        graphics.fill(center - 174, this.height / 2 - 112, center + 174, this.height / 2 + 164, AlienVpnConfig.isLightMode() ? 0xDDEAF6FF : 0xD9152347);
+        graphics.fill(center - 174, this.height / 2 - 112, center + 174, this.height / 2 - 109, AlienVpnConfig.accentColor());
+        graphics.centeredText(this.font, "ALIENVPN", center, this.height / 2 - 92, AlienVpnConfig.isLightMode() ? 0xFF17243A : 0xFFFFFFFF);
+        graphics.centeredText(this.font, "GERMANY • RANDOM SERVER", center, this.height / 2 - 68, AlienVpnConfig.accentColor());
+        graphics.centeredText(this.font, selected, center, this.height / 2 - 34, AlienVpnConfig.isLightMode() ? 0xFF17243A : 0xFFFFFFFF);
+        graphics.centeredText(this.font, status, center, this.height / 2 - 12, AlienVpnConfig.isLightMode() ? 0xFF34445C : 0xFFD8E8FF);
         if (loading) {
             graphics.centeredText(this.font, "Please wait...", center, this.height / 2 + 4, 0xFF8ADFFF);
         }
